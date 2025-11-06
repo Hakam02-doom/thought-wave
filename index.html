@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thought - Social Media</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-text">Thought</span>
+                <span class="logo-underline"></span>
+            </div>
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Search memories, friends, groups..." class="search-input">
+            </div>
+            <div class="header-actions">
+                <button class="create-btn">
+                    <i class="fas fa-plus"></i>
+                    Create
+                </button>
+                <button class="vs-btn">VS</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar">
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-search"></i>
+                    <span>Discover</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Blog</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Group</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Activity</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+            <div class="trending-section">
+                <div class="separator"></div>
+                <h3 class="trending-title">Trending Topics</h3>
+                <div class="trending-topics">
+                    <div class="topic">#Memories2024</div>
+                    <div class="topic">#VintageVibes</div>
+                    <div class="topic">#ThrowbackThurday</div>
+                    <div class="topic">#Studentslife</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Central Feed -->
+        <main class="feed-container">
+            <!-- User Avatars Row -->
+            <div class="avatars-row">
+                <div class="avatar-item">
+                    <div class="avatar-circle you-avatar">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <span class="avatar-label">You</span>
+                </div>
+                <div class="avatar-item">
+                    <div class="avatar-circle">
+                        <span>E</span>
+                    </div>
+                    <span class="avatar-label">Emma</span>
+                </div>
+                <div class="avatar-item">
+                    <div class="avatar-circle">
+                        <span>M</span>
+                    </div>
+                    <span class="avatar-label">Mack</span>
+                </div>
+                <div class="avatar-item">
+                    <div class="avatar-circle">
+                        <span>S</span>
+                    </div>
+                    <span class="avatar-label">Suzain</span>
+                </div>
+            </div>
+
+            <!-- Share Memory Card -->
+            <div class="share-memory-card">
+                <div class="share-header">
+                    <div class="user-avatar">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="User" class="avatar-img">
+                    </div>
+                    <input type="text" placeholder="What memory would you like to share?" class="share-input">
+                </div>
+                <div class="share-actions">
+                    <button class="share-action-btn">
+                        <i class="fas fa-camera"></i>
+                        <span>Photo</span>
+                    </button>
+                    <button class="share-action-btn">
+                        <i class="fas fa-play"></i>
+                        <span>Video</span>
+                    </button>
+                    <button class="share-action-btn">
+                        <i class="fas fa-smile"></i>
+                        <span>Mood</span>
+                    </button>
+                    <button class="share-action-btn">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Location</span>
+                    </button>
+                    <button class="share-memory-btn">Share memory</button>
+                </div>
+            </div>
+
+            <!-- Feed Posts -->
+            <div class="posts-container">
+                <!-- Emma Thompson's Post -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-user-info">
+                            <img src="https://i.pravatar.cc/150?img=47" alt="Emma Thompson" class="post-avatar">
+                            <div class="post-user-details">
+                                <span class="post-username">Emma Thompson</span>
+                                <div class="post-meta">
+                                    <span class="post-time">2 hours ago</span>
+                                    <span class="post-location">Central Park, NYC</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-text">Found this beautiful vintage camera at the flea market today! It reminds me of my grandfather's old Leica. Sometimes the best memories come from unexpected discoveries.</p>
+                        <div class="post-image-placeholder"></div>
+                    </div>
+                    <div class="post-engagement">
+                        <span>24 likes</span>
+                        <span>8 comments</span>
+                        <span>6 share</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action-btn">
+                            <i class="far fa-heart"></i>
+                            <span>Like</span>
+                        </button>
+                        <button class="post-action-btn">
+                            <i class="far fa-comment"></i>
+                            <span>Comment</span>
+                        </button>
+                        <button class="post-action-btn">
+                            <i class="fas fa-share"></i>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Noah Bennett's Post -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-user-info">
+                            <img src="https://i.pravatar.cc/150?img=33" alt="Noah Bennett" class="post-avatar">
+                            <div class="post-user-details">
+                                <span class="post-username">Noah Bennett</span>
+                                <div class="post-meta">
+                                    <span class="post-time">12 hours ago</span>
+                                    <span class="post-location">Downtown Chicago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-text">"Found a cozy corner in an old bookstore. The smell of paper and dust instantly took me back to simpler days." 📚</p>
+                        <div class="post-image">
+                            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&h=400&fit=crop" alt="Bookstore" class="post-img">
+                        </div>
+                    </div>
+                    <div class="post-engagement">
+                        <span>124 likes</span>
+                        <span>18 comments</span>
+                        <span>16 share</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action-btn">
+                            <i class="far fa-heart"></i>
+                            <span>Like</span>
+                        </button>
+                        <button class="post-action-btn">
+                            <i class="far fa-comment"></i>
+                            <span>Comment</span>
+                        </button>
+                        <button class="post-action-btn">
+                            <i class="fas fa-share"></i>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ava Thompson's Post -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-user-info">
+                            <img src="https://i.pravatar.cc/150?img=45" alt="Ava Thompson" class="post-avatar">
+                            <div class="post-user-details">
+                                <span class="post-username">Ava Thompson</span>
+                                <div class="post-meta">
+                                    <span class="post-time">1 hours ago</span>
+                                    <span class="post-location">Downtown Chicago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-text">Went for a run this morning after weeks of procrastination. The first step was hard, but the sunrise made it worth it. Progress begins quietly — one step, one breath at a time. ✨</p>
+                        <div class="post-image-placeholder"></div>
+                    </div>
+                    <div class="post-engagement">
+                        <span>89 likes</span>
+                        <span>12 comments</span>
+                        <span>5 share</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action-btn">
+                            <i class="far fa-heart"></i>
+                            <span>Like</span>
+                        </button>
+                        <button class="post-action-btn">
+                            <i class="far fa-comment"></i>
+                            <span>Comment</span>
+                        </button>
+                        <button class="post-action-btn">
+                            <i class="fas fa-share"></i>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <!-- Your Highlights -->
+            <div class="sidebar-section">
+                <h3 class="section-title">Your Highlights</h3>
+                <div class="highlights-list">
+                    <div class="highlight-item">
+                        <span class="highlight-label">Memories Shared</span>
+                        <span class="highlight-value">127</span>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-label">Friends Connected</span>
+                        <span class="highlight-value">89</span>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-label">Visitors Counts</span>
+                        <span class="highlight-value">901</span>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-label">Groups Joined</span>
+                        <span class="highlight-value">12</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="sidebar-section">
+                <h3 class="section-title">Quick Actions</h3>
+                <div class="quick-actions">
+                    <button class="quick-action-btn">
+                        <i class="fas fa-heart"></i>
+                        <span>Liked Posts</span>
+                    </button>
+                    <button class="quick-action-btn">
+                        <i class="fas fa-share"></i>
+                        <span>Share Memory</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Friends Suggestions -->
+            <div class="sidebar-section">
+                <h3 class="section-title">Friends Suggestions</h3>
+                <div class="friends-list">
+                    <div class="friend-item">
+                        <div class="friend-avatar">ET</div>
+                        <div class="friend-info">
+                            <span class="friend-name">Alex Chen</span>
+                            <span class="mutual-friends">6 mutual friends</span>
+                        </div>
+                        <button class="add-friend-btn">Add</button>
+                    </div>
+                    <div class="friend-item">
+                        <div class="friend-avatar">MP</div>
+                        <div class="friend-info">
+                            <span class="friend-name">Maya Patel</span>
+                            <span class="mutual-friends">4 mutual friends</span>
+                        </div>
+                        <button class="add-friend-btn">Add</button>
+                    </div>
+                    <div class="friend-item">
+                        <div class="friend-avatar">SM</div>
+                        <div class="friend-info">
+                            <span class="friend-name">Sam Rodgriguez</span>
+                            <span class="mutual-friends">8 mutual friends</span>
+                        </div>
+                        <button class="add-friend-btn">Add</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

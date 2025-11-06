@@ -1,0 +1,77 @@
+.left-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: #000;
+    border-radius: 12px;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.nav-item i {
+    width: 20px;
+    color: #666;
+}
+
+.nav-item.active {
+    background-color: #8b5cf6;
+    color: #fff;
+}
+
+.nav-item.active i {
+    color: #fff;
+}
+
+.nav-item:not(.active):hover {
+    background-color: #f5f5f5;
+}
+
+.trending-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.separator {
+    height: 1px;
+    background-color: #e0e0e0;
+    width: 100%;
+}
+
+.trending-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000;
+}
+
+.trending-topics {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.topic {
+    color: #000;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.topic:hover {
+    color: #8b5cf6;
+}
+
