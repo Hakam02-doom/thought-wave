@@ -16,12 +16,19 @@
     .main-container {
         grid-template-columns: 200px 1fr 250px;
         gap: 1.5rem;
+        padding: 1.5rem;
     }
 }
 
 @media (max-width: 968px) {
     .main-container {
         grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1rem;
     }
+    /* Hide sidebars on small screens */
+    .left-sidebar, .right-sidebar { display: none; }
+    /* Add bottom padding so content isn't hidden behind mobile nav */
+    .App { padding-bottom: 90px; }
 }
 

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './Discover.css';
+import { apiGet } from '../lib/api';
 
 function Discover() {
   const [friendStatus, setFriendStatus] = useState({});
@@ -12,7 +13,7 @@ function Discover() {
     }));
   };
 
-  const users = [
+  const [users, setUsers] = useState([
     {
       id: 1,
       initials: 'ET',
@@ -67,7 +68,27 @@ function Discover() {
       mutualFriends: '9 mutual friends',
       tags: ['Art', 'Illustration', 'Creativity'],
     },
-  ];
+  ]);
+
+  useEffect(() => {
+    let mounted = true;
+    apiGet('/users')
+      .then((data) => {
+        if (!mounted) return;
+        const normalized = data.map((u) => ({
+          id: u.id,
+          initials: (u.name?.split(' ').map(s=>s[0]).join('') || 'U').slice(0,2),
+          name: u.name,
+          username: `@${u.username}`,
+          bio: u.bio ?? '',
+          mutualFriends: `${Math.floor(5 + Math.random()*10)} mutual friends`,
+          tags: ['Design','Creativity','Minimalism']
+        }));
+        setUsers(normalized);
+      })
+      .catch(() => {});
+    return () => { mounted = false; };
+  }, []);
 
   const filteredUsers = users.filter(user =>
     user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||

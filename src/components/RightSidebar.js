@@ -1,15 +1,44 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './RightSidebar.css';
+import { apiGet } from '../lib/api';
+import { io } from 'socket.io-client';
 
 function RightSidebar() {
   const [friendStatus, setFriendStatus] = useState({});
 
-  const highlights = [
+  const [highlights, setHighlights] = useState([
     { label: 'Memories Shared', value: '127' },
     { label: 'Friends Connected', value: '89' },
     { label: 'Visitors Counts', value: '901' },
     { label: 'Groups Joined', value: '12' },
-  ];
+  ]);
+
+  useEffect(() => {
+    let mounted = true;
+    apiGet('/highlights').then((data) => {
+      if (!mounted) return;
+      setHighlights([
+        { label: 'Memories Shared', value: String(data.memoriesShared) },
+        { label: 'Friends Connected', value: String(data.friendsConnected) },
+        { label: 'Visitors Counts', value: String(data.visitorsCounts) },
+        { label: 'Groups Joined', value: String(data.groupsJoined) },
+      ]);
+    }).catch(() => {});
+
+    const socket = io();
+    socket.on('highlights:update', (data) => {
+      setHighlights([
+        { label: 'Memories Shared', value: String(data.memoriesShared) },
+        { label: 'Friends Connected', value: String(data.friendsConnected) },
+        { label: 'Visitors Counts', value: String(data.visitorsCounts) },
+        { label: 'Groups Joined', value: String(data.groupsJoined) },
+      ]);
+    });
+    return () => {
+      mounted = false;
+      socket.close();
+    };
+  }, []);
 
   const suggestions = [
     { initials: 'ET', name: 'Alex Chen', mutual: '6 mutual friends' },

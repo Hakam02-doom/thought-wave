@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  username  String   @unique
+  avatarUrl String?
+  bio       String?
+  location  String?
+  createdAt DateTime @default(now())
+  posts     Post[]
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  text      String
+  imageUrl  String?
+  likes     Int      @default(0)
+  createdAt DateTime @default(now())
+  authorId  Int
+  author    User     @relation(fields: [authorId], references: [id])
+}
+
+model Group {
+  id        Int      @id @default(autoincrement())
+  name      String
+  category  String
+  members   Int      @default(0)
+  desc      String?
+  imageUrl  String?
+}
+
+model Activity {
+  id        Int      @id @default(autoincrement())
+  type      String
+  text      String
+  createdAt DateTime @default(now())
+}
+
+model Achievement {
+  id    Int    @id @default(autoincrement())
+  name  String
+  icon  String
+}
+
+

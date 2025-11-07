@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './Home.css';
+import { apiGet, apiPost } from '../lib/api';
 
 function Home() {
   const [likedPosts, setLikedPosts] = useState({});
@@ -19,7 +20,7 @@ function Home() {
     }
   };
 
-  const posts = [
+  const [posts, setPosts] = useState([
     {
       id: 1,
       name: 'Emma Thompson',
@@ -59,7 +60,33 @@ function Home() {
       comments: 12,
       shares: 5,
     },
-  ];
+  ]);
+
+  useEffect(() => {
+    let mounted = true;
+    apiGet('/posts')
+      .then((data) => {
+        if (!mounted) return;
+        const mapped = data.map((p) => ({
+          id: p.id,
+          name: p.author?.name ?? 'User',
+          avatar: p.author?.avatarUrl ?? 'https://i.pravatar.cc/150?img=12',
+          time: 'just now',
+          location: p.author?.location ?? '—',
+          text: p.text,
+          hasImage: Boolean(p.imageUrl),
+          imageUrl: p.imageUrl,
+          likes: p.likes,
+          comments: 0,
+          shares: 0
+        }));
+        setPosts(mapped);
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   return (
     <main className="feed-container">
@@ -159,7 +186,10 @@ function Home() {
             <div className="post-actions">
               <button
                 className="post-action-btn"
-                onClick={() => handleLike(post.id)}
+                onClick={() => {
+                  handleLike(post.id);
+                  apiPost(`/posts/${post.id}/like`, {}).catch(() => {});
+                }}
               >
                 <i className={likedPosts[post.id] ? 'fas fa-heart' : 'far fa-heart'} 
                    style={{ color: likedPosts[post.id] ? '#e91e63' : '#666' }}></i>

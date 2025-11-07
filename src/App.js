@@ -9,6 +9,7 @@ import Blog from './pages/Blog';
 import Group from './pages/Group';
 import Activity from './pages/Activity';
 import './App.css';
+import BottomNav from './components/BottomNav';
 import Profile from './pages/Profile';
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
           </Routes>
           <RightSidebar />
         </div>
+        <BottomNav />
       </div>
     </Router>
   );

@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import './Activity.css';
+import { apiGet } from '../lib/api';
 
 const TABS = ['Recent', 'Saved', 'Badges'];
 
@@ -48,10 +49,30 @@ const ACTIVITIES = [
 
 function Activity() {
   const [activeTab, setActiveTab] = useState('Recent');
+  const [activities, setActivities] = useState(ACTIVITIES);
+
+  useEffect(() => {
+    let mounted = true;
+    apiGet('/activities')
+      .then((data) => {
+        if (!mounted) return;
+        const normalized = data.map((a) => ({
+          id: a.id,
+          tab: a.type === 'badge' ? 'Badges' : 'Recent',
+          user: { name: 'System', avatar: '' },
+          text: a.text,
+          time: 'just now',
+          icon: a.type === 'comment' ? 'fa-comment-dots' : a.type === 'badge' ? 'fa-award' : 'fa-camera'
+        }));
+        setActivities(normalized);
+      })
+      .catch(() => {});
+    return () => { mounted = false; };
+  }, []);
 
   const list = useMemo(
-    () => ACTIVITIES.filter((a) => a.tab === activeTab),
-    [activeTab]
+    () => activities.filter((a) => a.tab === activeTab),
+    [activeTab, activities]
   );
 
   return (

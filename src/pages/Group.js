@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import './Group.css';
+import { apiGet } from '../lib/api';
 
 const ALL_CATEGORIES = ['All', 'Music', 'Fashion', 'Technology', 'Places'];
 
@@ -116,11 +117,34 @@ const GROUPS = [
 function Group() {
   const [active, setActive] = useState('All');
   const [joined, setJoined] = useState({});
+  const [groups, setGroups] = useState(GROUPS);
+
+  useEffect(() => {
+    let mounted = true;
+    apiGet('/groups')
+      .then((data) => {
+        if (!mounted) return;
+        setGroups(
+          data.map((g) => ({
+            id: String(g.id),
+            name: g.name,
+            category: g.category,
+            members: g.members,
+            desc: g.desc,
+            image: g.imageUrl,
+            featured: g.id < 3
+          }))
+        );
+      })
+      .catch(() => {});
+    return () => { mounted = false; };
+  }, []);
 
   const filtered = useMemo(() => {
-    if (active === 'All') return GROUPS;
-    return GROUPS.filter((g) => g.category === active);
-  }, [active]);
+    const data = groups || [];
+    if (active === 'All') return data;
+    return data.filter((g) => g.category === active);
+  }, [active, groups]);
 
   return (
     <main className="group-container">

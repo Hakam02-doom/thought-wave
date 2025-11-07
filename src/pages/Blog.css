@@ -159,11 +159,12 @@
 .archive-meta .spacer { flex: 1; }
 .archive-meta .dot { color: #bbb; }
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
     .featured-tale { grid-template-columns: 1fr; }
+    .archive-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 740px) {
     .archive-grid { grid-template-columns: 1fr; }
 }
 

@@ -14,7 +14,7 @@
 .featured-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .group-card { background: #fff; border: 1px solid #ece7e1; border-radius: 12px; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.6rem; }
 .group-card.featured { padding: 0.75rem; }
-.group-media { width: 100%; height: 200px; border-radius: 10px; overflow: hidden; background: #e5e5e5; }
+.group-media { width: 100%; height: 200px; border-radius: 10px; overflow: hidden; background: #e5e5e5; aspect-ratio: 16 / 9; }
 .group-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .media-placeholder { width: 100%; height: 100%; background: #ddd; }
 .group-card-body { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -34,12 +34,12 @@
 
 /* Compact list variant */
 .groups-list { display: none; flex-direction: column; gap: 0.75rem; }
-.list-item { background: #fff; border: 1px solid #ece7e1; border-radius: 10px; padding: 0.6rem 0.8rem; display: flex; align-items: center; justify-content: space-between; }
-.list-left { display: flex; align-items: center; gap: 0.75rem; }
-.list-thumb { width: 44px; height: 44px; border-radius: 8px; overflow: hidden; background: #e5e5e5; }
+.list-item { background: #fff; border: 1px solid #ece7e1; border-radius: 12px; padding: 0.75rem 0.9rem; display: flex; align-items: center; justify-content: space-between; }
+.list-left { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.list-thumb { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: #e5e5e5; flex-shrink: 0; }
 .list-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.list-info { display: flex; flex-direction: column; }
-.list-name { font-size: 0.95rem; font-weight: 600; color: #161616; }
+.list-info { display: flex; flex-direction: column; min-width: 0; }
+.list-name { font-size: 0.95rem; font-weight: 600; color: #161616; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .list-members { font-size: 0.8rem; color: #6b7280; }
 .view-btn { padding: 0.4rem 0.9rem; border: none; border-radius: 8px; background: #efeefe; color: #4f46e5; cursor: pointer; font-size: 0.8rem; }
 
@@ -47,6 +47,7 @@
 @media (max-width: 980px) {
   .groups-grid { display: none; }
   .groups-list { display: flex; }
+  .featured-grid { margin-bottom: 0.75rem; }
 }
 @media (max-width: 900px) {
   .group-media { height: 160px; }
