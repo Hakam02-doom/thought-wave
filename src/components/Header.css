@@ -72,6 +72,20 @@
     align-items: center;
 }
 
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    color: #8b5cf6 !important; /* Thought Wave primary */
+    text-decoration: none;
+}
+.icon-btn i { font-size: 16px; color: #8b5cf6 !important; }
+.icon-btn:hover { background: transparent !important; opacity: 0.8; }
+
 .create-btn, .vs-btn {
     padding: 0.5rem 1rem;
     border: none;
@@ -92,8 +106,13 @@
 }
 
 @media (max-width: 968px) {
-    .header-content { flex-wrap: wrap; gap: 0.75rem; }
-    .search-container { order: 3; width: 100%; max-width: 100%; }
+    .header-content { flex-wrap: nowrap; gap: 0.75rem; }
+    /* Hide search on mobile for a cleaner top bar */
+    .search-container { display: none; }
+    /* Keep auth buttons pinned to the right */
+    .header-actions { margin-left: auto; }
     .top-header { padding: 0.75rem 1rem; }
+    .vs-btn { padding: 0.4rem 0.75rem; }
+    .logo-text { font-size: 1.4rem; }
 }
 

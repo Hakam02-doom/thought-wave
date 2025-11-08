@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './RightSidebar.css';
-import { apiGet } from '../lib/api';
-import { io } from 'socket.io-client';
+import { apiGet, apiPost } from '../lib/api';
+import getSocket from '../lib/socket';
 
 function RightSidebar() {
   const [friendStatus, setFriendStatus] = useState({});
@@ -25,7 +25,7 @@ function RightSidebar() {
       ]);
     }).catch(() => {});
 
-    const socket = io();
+    const socket = getSocket();
     socket.on('highlights:update', (data) => {
       setHighlights([
         { label: 'Memories Shared', value: String(data.memoriesShared) },
@@ -34,23 +34,42 @@ function RightSidebar() {
         { label: 'Groups Joined', value: String(data.groupsJoined) },
       ]);
     });
-    return () => {
-      mounted = false;
-      socket.close();
-    };
+    return () => { mounted = false; };
   }, []);
 
-  const suggestions = [
-    { initials: 'ET', name: 'Alex Chen', mutual: '6 mutual friends' },
-    { initials: 'MP', name: 'Maya Patel', mutual: '4 mutual friends' },
-    { initials: 'SM', name: 'Sam Rodgriguez', mutual: '8 mutual friends' },
-  ];
+  const [suggestions, setSuggestions] = useState([]);
 
-  const handleAddFriend = (name) => {
-    setFriendStatus(prev => ({
-      ...prev,
-      [name]: !prev[name]
-    }));
+  useEffect(() => {
+    let mounted = true;
+    apiGet('/users')
+      .then((users) => {
+        if (!mounted) return;
+        let me = {};
+        try { me = JSON.parse(localStorage.getItem('tw_user') || '{}'); } catch {}
+        const meId = Number(me?.id);
+        const normalized = (users || [])
+          .filter((u) => Number(u.id) !== meId)
+          .slice(0, 3)
+          .map((u) => ({
+            id: u.id,
+            name: u.name,
+            initials: (u.name || 'U').split(' ').map(s => s[0]).join('').slice(0,2).toUpperCase(),
+            avatarUrl: u.avatarUrl || '',
+            mutual: `${Math.floor(3 + Math.random()*6)} mutual friends`,
+          }));
+        setSuggestions(normalized);
+      })
+      .catch(() => {});
+    return () => { mounted = false; };
+  }, []);
+
+  const handleAddFriend = async (userId) => {
+    try {
+      const data = await apiPost('/follow/toggle', { userId });
+      setFriendStatus(prev => ({ ...prev, [userId]: Boolean(data.following) }));
+    } catch {
+      setFriendStatus(prev => ({ ...prev, [userId]: !prev[userId] }));
+    }
   };
 
   return (
@@ -84,18 +103,22 @@ function RightSidebar() {
       <div className="sidebar-section">
         <h3 className="section-title">Friends Suggestions</h3>
         <div className="friends-list">
-          {suggestions.map((friend, index) => (
-            <div key={index} className="friend-item">
-              <div className="friend-avatar">{friend.initials}</div>
+          {suggestions.map((friend) => (
+            <div key={friend.id} className="friend-item">
+              <div className="friend-avatar">
+                {friend.avatarUrl ? (
+                  <img src={friend.avatarUrl} alt={friend.name} className="friend-avatar-img" />
+                ) : friend.initials}
+              </div>
               <div className="friend-info">
                 <span className="friend-name">{friend.name}</span>
                 <span className="mutual-friends">{friend.mutual}</span>
               </div>
               <button 
-                className={`add-friend-btn ${friendStatus[friend.name] ? 'added' : ''}`}
-                onClick={() => handleAddFriend(friend.name)}
+                className={`add-friend-btn ${friendStatus[friend.id] ? 'added' : ''}`}
+                onClick={() => handleAddFriend(friend.id)}
               >
-                {friendStatus[friend.name] ? 'Added' : 'Add'}
+                {friendStatus[friend.id] ? 'Added' : 'Add'}
               </button>
             </div>
           ))}

@@ -148,12 +148,29 @@
 
 .post-header {
     margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .post-user-info {
     display: flex;
     align-items: center;
     gap: 1rem;
+}
+
+.follow-btn {
+    border: 1px solid #8b5cf6;
+    background: transparent;
+    color: #8b5cf6;
+    border-radius: 18px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.follow-btn.following {
+    background: #efeafe;
+    color: #6d28d9;
 }
 
 .post-avatar {
@@ -228,6 +245,18 @@
     gap: 1rem;
 }
 
+.comment-box { display: none; margin-top: 0.5rem; gap: 0.5rem; }
+.comment-box.show { display: flex; flex-direction: column; gap: 0.5rem; }
+.comment-input { flex: 1; border: 1px solid #e0e0e0; border-radius: 20px; padding: 0.5rem 0.75rem; font-family: inherit; }
+.comment-send { border: none; background: #8b5cf6; color: #fff; padding: 0.5rem 0.9rem; border-radius: 18px; cursor: pointer; }
+.comments-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.comment-row { display: flex; align-items: flex-start; gap: 0.5rem; }
+.comment-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.comment-bubble { background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 12px; padding: 6px 10px; max-width: 100%; }
+.comment-author { font-weight: 600; font-size: 0.85rem; margin-bottom: 2px; }
+.comment-text { font-size: 0.9rem; color: #111; }
+.comment-load { align-self: flex-start; border: none; background: #f3f4f6; color: #111; border-radius: 16px; padding: 6px 10px; cursor: pointer; }
+
 .post-action-btn {
     display: flex;
     align-items: center;
@@ -270,5 +299,54 @@
         justify-content: center;
     }
     .post-user-info { gap: 0.75rem; }
+}
+
+/* Upload previews */
+.upload-previews {
+    margin-top: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+.preview-item {
+    position: relative;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f5f5f5;
+    height: 80px;
+}
+.preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.preview-remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    border: none;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.preview-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: #8b5cf6;
+    width: 0%;
+    transition: width .2s ease;
+}
+
+@media (max-width: 480px) {
+    .upload-previews {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 

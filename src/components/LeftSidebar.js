@@ -4,10 +4,15 @@ import './LeftSidebar.css';
 
 function LeftSidebar() {
   const location = useLocation();
+  let me = {};
+  try { me = JSON.parse(localStorage.getItem('tw_user') || '{}'); } catch {}
+  const avatarSrc = me?.avatarUrl || '';
 
   const navItems = [
     { path: '/', icon: 'fa-home', label: 'Home' },
     { path: '/discover', icon: 'fa-search', label: 'Discover' },
+    { path: '/reels', icon: 'fa-clapperboard', label: 'Reels' },
+    { path: '/chat', icon: 'fa-message', label: 'Chat' },
     { path: '/blog', icon: 'fa-book', label: 'Blog' },
     { path: '/group', icon: 'fa-users', label: 'Group' },
     { path: '/activity', icon: 'fa-chart-line', label: 'Activity' },
@@ -30,7 +35,13 @@ function LeftSidebar() {
             to={item.path}
             className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
           >
-            <i className={`fas ${item.icon}`}></i>
+            {item.path === '/profile' && avatarSrc ? (
+              <span className="nav-avatar-wrap">
+                <img src={avatarSrc} alt="Me" className="nav-avatar" />
+              </span>
+            ) : (
+              <i className={`fas ${item.icon}`}></i>
+            )}
             <span>{item.label}</span>
           </Link>
         ))}

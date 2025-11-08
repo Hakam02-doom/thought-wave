@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import './Header.css';
+import { AuthContext } from '../context/AuthContext';
 
 function Header() {
+  const { token, logout } = useContext(AuthContext);
   return (
     <header className="top-header">
       <div className="header-content">
@@ -18,11 +20,17 @@ function Header() {
           />
         </div>
         <div className="header-actions">
-          <button className="create-btn">
-            <i className="fas fa-plus"></i>
-            Create
-          </button>
-          <button className="vs-btn">VS</button>
+          <Link to="/chat" className="icon-btn" aria-label="Open chat">
+            <i className="fas fa-message"></i>
+          </Link>
+          {token ? (
+            <button className="vs-btn" onClick={logout}>Logout</button>
+          ) : (
+            <>
+              <Link to="/login" className="vs-btn">Login</Link>
+              <Link to="/signup" className="vs-btn">Sign up</Link>
+            </>
+          )}
         </div>
       </div>
     </header>

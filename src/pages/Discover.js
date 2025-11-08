@@ -1,74 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import './Discover.css';
-import { apiGet } from '../lib/api';
+import { apiGet, apiPost } from '../lib/api';
+import { useNavigate } from 'react-router-dom';
 
 function Discover() {
   const [friendStatus, setFriendStatus] = useState({});
   const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();
 
-  const handleAddFriend = (userId) => {
-    setFriendStatus(prev => ({
-      ...prev,
-      [userId]: !prev[userId]
-    }));
+  const handleAddFriend = async (userId) => {
+    try {
+      const data = await apiPost('/follow/toggle', { userId });
+      setFriendStatus(prev => ({ ...prev, [userId]: data.following }));
+    } catch {
+      setFriendStatus(prev => ({ ...prev, [userId]: !prev[userId] }));
+    }
   };
 
-  const [users, setUsers] = useState([
-    {
-      id: 1,
-      initials: 'ET',
-      name: 'Emma Thompson',
-      username: '@Emmathop.',
-      bio: 'Vintage photography enthusiast & collector',
-      mutualFriends: '12 mutual friends',
-      tags: ['Photography', 'Vintage camera', 'Film'],
-    },
-    {
-      id: 2,
-      initials: 'AC',
-      name: 'Alex Chen',
-      username: '@Alexchn.',
-      bio: 'UI/UX designer | Turning ideas into simple, human designs',
-      mutualFriends: '10 mutual friends',
-      tags: ['Design', 'Minimalism', 'Creativity'],
-    },
-    {
-      id: 3,
-      initials: 'AC',
-      name: 'Ava Collins',
-      username: '@Avacoll.',
-      bio: 'Writer of small stories & big emotions. Coffee is my muse.',
-      mutualFriends: '8 mutual friends',
-      tags: ['Writing', 'Motivation', 'Storytelling'],
-    },
-    {
-      id: 4,
-      initials: 'DK',
-      name: 'Daniel Kim',
-      username: '@Danikim.',
-      bio: 'Travel addict | Collecting moments, not things.',
-      mutualFriends: '15 mutual friends',
-      tags: ['Travel', 'Advanture', 'Photography'],
-    },
-    {
-      id: 5,
-      initials: 'LP',
-      name: 'Leo Parker',
-      username: '@Leopark.',
-      bio: 'Wellness coach | Helping people fall in love with movement.',
-      mutualFriends: '7 mutual friends',
-      tags: ['Fitness', 'Mindfulness', 'Health'],
-    },
-    {
-      id: 6,
-      initials: 'AC',
-      name: 'Sofia Alvarez',
-      username: '@Sofialv.',
-      bio: 'Illustrator & visual storyteller | Finding art in everyday life ✏️',
-      mutualFriends: '9 mutual friends',
-      tags: ['Art', 'Illustration', 'Creativity'],
-    },
-  ]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
     let mounted = true;
@@ -80,6 +29,8 @@ function Discover() {
           initials: (u.name?.split(' ').map(s=>s[0]).join('') || 'U').slice(0,2),
           name: u.name,
           username: `@${u.username}`,
+          rawUsername: u.username,
+          avatarUrl: u.avatarUrl || '',
           bio: u.bio ?? '',
           mutualFriends: `${Math.floor(5 + Math.random()*10)} mutual friends`,
           tags: ['Design','Creativity','Minimalism']
@@ -124,7 +75,13 @@ function Discover() {
           <div key={user.id} className="user-card">
             <div className="user-card-content">
               <div className="user-card-main">
-                <div className="user-card-avatar">{user.initials}</div>
+                <div className="user-card-avatar">
+                  {user.avatarUrl ? (
+                    <img src={user.avatarUrl} alt={user.name} className="user-avatar-img" />
+                  ) : (
+                    user.initials
+                  )}
+                </div>
                 <div className="user-card-info">
                   <h3 className="user-card-name">{user.name}</h3>
                   <p className="user-card-username">{user.username}</p>
@@ -138,7 +95,7 @@ function Discover() {
                 </div>
               </div>
               <div className="user-card-actions">
-                <button className="view-profile-btn">View Profile</button>
+                <button className="view-profile-btn" onClick={() => navigate(`/u/${user.rawUsername}`)}>View Profile</button>
                 <button
                   className={`add-friend-card-btn ${friendStatus[user.id] ? 'added' : ''}`}
                   onClick={() => handleAddFriend(user.id)}

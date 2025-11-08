@@ -73,8 +73,18 @@
   .profile-gallery { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 700px) {
-  .profile-gallery { grid-template-columns: 1fr; }
+@media (max-width: 768px) {
+  .profile-top { flex-direction: column; align-items: stretch; }
+  .profile-avatar-lg { width: 84px; height: 84px; }
+  .profile-meta { flex-wrap: wrap; }
+}
+
+@media (max-width: 640px) {
+  .profile-gallery { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .gallery-item,
+  .new-post-tile { aspect-ratio: 1 / 1; height: auto; border-radius: 8px; }
+  .np-icon { width: 36px; height: 36px; }
+  .section-heading { font-size: 0.95rem; }
 }
 
 

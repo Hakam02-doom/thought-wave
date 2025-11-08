@@ -1,0 +1,60 @@
+.reels-page {
+  background: transparent;
+  color: #111;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.reel-view {
+  width: 100%;
+  max-width: 420px;
+  height: 70vh;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eee;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.08);
+}
+.reel-video-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.reel-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 60%);
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.reel-avatar-sm { width: 36px; height: 36px; border-radius: 50%; }
+.reel-meta { display: flex; flex-direction: column; gap: 4px; }
+.reel-username { font-weight: 700; color: #fff; }
+.reel-caption { color: #f5f5f5; font-size: 14px; }
+.reel-actions-right {
+  position: absolute;
+  right: 8px;
+  bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+.fab-btn {
+  background: #1e1e22;
+  color: #fff;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid #2a2a2e;
+  cursor: pointer;
+}
+.fab-count { font-size: 12px; color: #d0d0d0; }
+.reels-loadmore { margin: 8px 0 16px 0; }
+

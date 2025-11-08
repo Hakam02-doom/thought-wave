@@ -11,11 +11,27 @@ model User {
   id        Int      @id @default(autoincrement())
   name      String
   username  String   @unique
+  email     String?   @unique
+  passwordHash String?
   avatarUrl String?
   bio       String?
   location  String?
   createdAt DateTime @default(now())
   posts     Post[]
+  comments  Comment[]
+  following Follow[] @relation("follower")
+  followers Follow[] @relation("following")
+  // Chat & Calls
+  chatParticipants ChatParticipant[]
+  messages         Message[]        @relation("MessageSender")
+  messageStatuses  MessageStatus[]
+  callsInitiated   Call[]           @relation("CallInitiator")
+  callParticipants CallParticipant[]
+  // Stories
+  stories          Story[]
+  viewedStories    StoryView[]      @relation("UserViewedStories")
+  // Likes
+  postLikes        PostLike[]
 }
 
 model Post {
@@ -26,6 +42,9 @@ model Post {
   createdAt DateTime @default(now())
   authorId  Int
   author    User     @relation(fields: [authorId], references: [id])
+  comments  Comment[]
+  images    PostImage[]
+  postLikes PostLike[]
 }
 
 model Group {
@@ -48,6 +67,151 @@ model Achievement {
   id    Int    @id @default(autoincrement())
   name  String
   icon  String
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  text      String
+  createdAt DateTime @default(now())
+  authorId  Int
+  postId    Int
+  author    User     @relation(fields: [authorId], references: [id])
+  post      Post     @relation(fields: [postId], references: [id])
+}
+
+model GroupMember {
+  id      Int  @id @default(autoincrement())
+  userId  Int
+  groupId Int
+  @@unique([userId, groupId])
+}
+
+model Follow {
+  id          Int @id @default(autoincrement())
+  followerId  Int
+  followingId Int
+  @@unique([followerId, followingId])
+  follower    User @relation("follower", fields: [followerId], references: [id])
+  following   User @relation("following", fields: [followingId], references: [id])
+}
+
+model PostImage {
+  id     Int    @id @default(autoincrement())
+  url    String
+  postId Int
+  post   Post   @relation(fields: [postId], references: [id])
+}
+
+// Track unique user likes per post
+model PostLike {
+  id        Int      @id @default(autoincrement())
+  postId    Int
+  userId    Int
+  createdAt DateTime @default(now())
+  post      Post     @relation(fields: [postId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+  @@unique([postId, userId])
+}
+
+// ---- Chat & Messaging Models ----
+
+model Chat {
+  id          Int               @id @default(autoincrement())
+  type        String            @default("individual") // individual | group
+  title       String?
+  avatarUrl   String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  participants ChatParticipant[]
+  messages    Message[]
+  calls       Call[]
+}
+
+model ChatParticipant {
+  id      Int  @id @default(autoincrement())
+  chatId  Int
+  userId  Int
+  role    String @default("member") // member | admin
+  chat    Chat @relation(fields: [chatId], references: [id])
+  user    User @relation(fields: [userId], references: [id])
+  @@unique([chatId, userId])
+}
+
+model Message {
+  id         Int       @id @default(autoincrement())
+  chatId     Int
+  senderId   Int
+  type       String    @default("text") // text,image,video,audio,document,location
+  content    String?
+  mediaUrl   String?
+  status     String    @default("sent") // sent, delivered, read
+  isDeleted  Boolean   @default(false)
+  isStarred  Boolean   @default(false)
+  replyToId  Int?
+  forwardedFrom Int?
+  createdAt  DateTime  @default(now())
+  chat       Chat      @relation(fields: [chatId], references: [id])
+  sender     User      @relation("MessageSender", fields: [senderId], references: [id])
+  replyTo    Message?  @relation("ReplyTo", fields: [replyToId], references: [id])
+  replies    Message[] @relation("ReplyTo")
+  receipts   MessageStatus[]
+}
+
+model MessageStatus {
+  id         Int      @id @default(autoincrement())
+  messageId  Int
+  userId     Int
+  status     String   @default("sent") // sent, delivered, read
+  timestamp  DateTime @default(now())
+  message    Message  @relation(fields: [messageId], references: [id])
+  user       User     @relation(fields: [userId], references: [id])
+  @@unique([messageId, userId])
+}
+
+model Call {
+  id           Int       @id @default(autoincrement())
+  type         String    @default("voice") // voice | video
+  chatId       Int?
+  initiatorId  Int
+  startTime    DateTime  @default(now())
+  endTime      DateTime?
+  status       String    @default("ongoing") // ongoing | completed | missed
+  chat         Chat?     @relation(fields: [chatId], references: [id])
+  initiator    User      @relation("CallInitiator", fields: [initiatorId], references: [id])
+  participants CallParticipant[]
+}
+
+model CallParticipant {
+  id        Int      @id @default(autoincrement())
+  callId    Int
+  userId    Int
+  joinedAt  DateTime @default(now())
+  leftAt    DateTime?
+  call      Call     @relation(fields: [callId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+  @@unique([callId, userId])
+}
+
+// ---- Stories (24h ephemeral) ----
+model Story {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  mediaUrl   String
+  mediaType  String   @default("image") // image | video
+  createdAt  DateTime @default(now())
+  expiresAt  DateTime
+  user       User     @relation(fields: [userId], references: [id])
+  views      StoryView[]
+}
+
+model StoryView {
+  id        Int      @id @default(autoincrement())
+  storyId   Int
+  viewerId  Int
+  viewedAt  DateTime @default(now())
+  story     Story    @relation(fields: [storyId], references: [id])
+  viewer    User     @relation("UserViewedStories", fields: [viewerId], references: [id])
+  @@unique([storyId, viewerId])
 }
 
 

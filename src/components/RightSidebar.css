@@ -90,6 +90,7 @@
     font-size: 0.9rem;
     flex-shrink: 0;
 }
+.friend-avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
 
 .friend-info {
     flex: 1;
